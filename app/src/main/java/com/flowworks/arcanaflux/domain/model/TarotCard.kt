@@ -195,3 +195,7 @@ fun TarotCard.getResourceId(): Int {
 fun DrawnCard.getMeaning(): String {
     return if (isReversed) card.reversedMeaning else card.uprightMeaning
 }
+
+fun DrawnCard.getReflection(): String {
+    return if (isReversed) card.reversedReflection else card.uprightReflection
+}
