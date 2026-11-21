@@ -16,7 +16,11 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "com.flowworks.arcanaflux"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "com.flowworks.arcanaflux"
