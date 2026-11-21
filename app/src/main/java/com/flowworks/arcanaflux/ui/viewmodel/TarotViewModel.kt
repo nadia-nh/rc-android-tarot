@@ -11,7 +11,6 @@ import com.flowworks.arcanaflux.data.local.TarotDeck
 import com.flowworks.arcanaflux.data.local.ReadingWithCards
 import com.flowworks.arcanaflux.data.repository.TarotRepository
 import com.flowworks.arcanaflux.data.local.toEntity
-import com.flowworks.arcanaflux.data.local.toDrawnCard
 import com.flowworks.arcanaflux.domain.model.TarotCard
 import com.flowworks.arcanaflux.util.DateUtils
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -91,8 +90,14 @@ class TarotViewModel(private val repository: TarotRepository) : ViewModel() {
         val existingDaily = repository.getDailyReadingByDate(date)
 
         if (existingDaily != null) {
+            val drawnCardEntity = DrawnCardEntity(
+                cardId = existingDaily.cardId,
+                readingOwnerId = existingDaily.readingOwnerId,
+                name = existingDaily.name,
+                isReversed = existingDaily.isReversed
+            )
             _dailySpread.value = listOf(
-                existingDaily.card.toDrawnCard()
+                resolveCard(drawnCardEntity)
                     .copy(isRevealed = true)
             )
         }
@@ -106,8 +111,12 @@ class TarotViewModel(private val repository: TarotRepository) : ViewModel() {
 
         cards.firstOrNull()?.let { card ->
             val entity = DailyCardEntity(
-                card = card.toEntity(),
-                date = date
+                timestamp = System.currentTimeMillis(),
+                date = date,
+                cardId = 0,
+                readingOwnerId = 0,
+                name = card.card.name,
+                isReversed = card.isReversed
             )
             repository.saveDailyReading(entity)
         }

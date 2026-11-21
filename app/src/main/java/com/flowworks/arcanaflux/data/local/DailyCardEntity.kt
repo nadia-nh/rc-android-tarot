@@ -1,6 +1,5 @@
 package com.flowworks.arcanaflux.data.local
 
-import androidx.room.Embedded
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
@@ -14,5 +13,8 @@ data class DailyCardEntity(
     @PrimaryKey(autoGenerate = true) val dailyId: Long = 0,
     val timestamp: Long = System.currentTimeMillis(),
     val date: String = DateUtils.formatForDb(timestamp),
-    @Embedded val card: DrawnCardEntity
+    val cardId: Long = 0,
+    val readingOwnerId: Long = 0,
+    val name: String,
+    val isReversed: Boolean
 )
