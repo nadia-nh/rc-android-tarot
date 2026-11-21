@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.flowworks.arcanaflux.domain.model.DrawnCard
 import com.flowworks.arcanaflux.ui.components.CardImage
 import com.flowworks.arcanaflux.ui.components.CardMeaning
+import com.flowworks.arcanaflux.ui.components.CardReflection
 import com.flowworks.arcanaflux.ui.components.CardTitle
 import com.flowworks.arcanaflux.ui.theme.LocalSpacing
 import com.flowworks.arcanaflux.ui.theme.PreviewConstants
@@ -91,6 +92,8 @@ fun CardDetailScreenContents(
                     .verticalScroll(state = scrollState)
             ) {
                 CardMeaning(drawnCard = drawnCard)
+                Spacer(modifier = Modifier.height(spacing.medium))
+                CardReflection(drawnCard = drawnCard)
             }
         }
     } else {
@@ -101,6 +104,8 @@ fun CardDetailScreenContents(
             CardImage(card = drawnCard, modifier = cardModifier)
             Spacer(modifier = Modifier.height(spacing.medium))
             CardMeaning(drawnCard = drawnCard)
+            Spacer(modifier = Modifier.height(spacing.medium))
+            CardReflection(drawnCard = drawnCard)
         }
     }
 }
