@@ -34,10 +34,4 @@ interface TarotDao {
 
     @Query("SELECT * FROM tarot_cards ORDER BY name")
     suspend fun getAllCards(): List<TarotCardEntity>
-
-    @Query("SELECT * FROM tarot_cards WHERE name = :name LIMIT 1")
-    suspend fun getCardByName(name: String): TarotCardEntity?
-
-    @Query("SELECT COUNT(*) FROM tarot_cards")
-    suspend fun getDeckCount(): Int
 }
