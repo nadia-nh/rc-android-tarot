@@ -7,23 +7,25 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.flowworks.arcanaflux.ui.theme.PreviewConstants
 import com.flowworks.arcanaflux.domain.model.DrawnCard
 import com.flowworks.arcanaflux.ui.theme.LocalSpacing
+import com.flowworks.arcanaflux.ui.theme.PreviewConstants
 import com.flowworks.arcanaflux.ui.theme.SimpleTarotTheme
 
 @Composable
@@ -34,10 +36,11 @@ fun CardDisplay(
     onReveal: () -> Unit = {},
     onCardClick: (DrawnCard) -> Unit = {}) {
     Column(
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier
     ) {
         CardWithImageOnReveal(
-            modifier = modifier,
+            modifier = Modifier.fillMaxWidth(),
             drawnCard = drawnCard,
             onReveal = onReveal,
             onCardClick = onCardClick
@@ -50,7 +53,6 @@ fun CardDisplay(
             Spacer(modifier = Modifier.size(LocalSpacing.current.extraSmall))
             CardKeywords(
                 drawnCard = drawnCard,
-                modifier = modifier,
                 shortVersion = !isLandscape)
         }
     }
@@ -133,7 +135,7 @@ fun CardDisplayPreview() {
             contentAlignment = Alignment.Center
         ) {
             CardDisplay(
-                modifier = Modifier.height(200.dp),
+                modifier = Modifier.width(200.dp),
                 drawnCard = PreviewConstants.drawnCard
             )
         }
