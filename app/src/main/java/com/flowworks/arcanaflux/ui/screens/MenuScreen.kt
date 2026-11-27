@@ -63,7 +63,7 @@ fun MenuScreenDailySpread(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        if (!dailySpread.isEmpty()) {
+        if (dailySpread.isNotEmpty()) {
             Text(
                 text = "Your Daily Card",
                 style = MaterialTheme.typography.titleMedium
