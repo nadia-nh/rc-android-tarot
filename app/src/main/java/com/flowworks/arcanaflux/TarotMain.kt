@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -20,16 +19,16 @@ import com.flowworks.arcanaflux.data.local.ReadingWithCards
 import com.flowworks.arcanaflux.data.local.toDrawnCard
 import com.flowworks.arcanaflux.domain.model.DrawnCard
 import com.flowworks.arcanaflux.ui.components.DeleteConfirmationDialog
-import com.flowworks.arcanaflux.ui.screens.CardDetailScreen
-import com.flowworks.arcanaflux.ui.screens.HistoryScreen
-import com.flowworks.arcanaflux.ui.screens.MenuScreen
-import com.flowworks.arcanaflux.ui.screens.ResultsScreen
 import com.flowworks.arcanaflux.ui.components.TarotBottomBar
 import com.flowworks.arcanaflux.ui.components.TarotHeadline
 import com.flowworks.arcanaflux.ui.components.TarotNavigationRail
+import com.flowworks.arcanaflux.ui.screens.CardDetailScreen
 import com.flowworks.arcanaflux.ui.screens.CardDetailScreenTopBar
+import com.flowworks.arcanaflux.ui.screens.HistoryScreen
 import com.flowworks.arcanaflux.ui.screens.HistoryScreenTopBar
+import com.flowworks.arcanaflux.ui.screens.MenuScreen
 import com.flowworks.arcanaflux.ui.screens.ResultScreenTopAppBar
+import com.flowworks.arcanaflux.ui.screens.ResultsScreen
 import com.flowworks.arcanaflux.ui.theme.LocalSpacing
 import com.flowworks.arcanaflux.ui.viewmodel.TarotViewModel
 
@@ -90,7 +89,6 @@ fun TarotMain(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TarotMainInternal(
     isLandscape: Boolean = false,

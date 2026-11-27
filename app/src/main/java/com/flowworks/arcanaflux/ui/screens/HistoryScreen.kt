@@ -21,7 +21,6 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -39,7 +38,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.flowworks.arcanaflux.ui.theme.PreviewConstants
 import com.flowworks.arcanaflux.data.local.DrawnCardEntity
 import com.flowworks.arcanaflux.data.local.ReadingEntity
 import com.flowworks.arcanaflux.data.local.ReadingWithCards
@@ -48,6 +46,7 @@ import com.flowworks.arcanaflux.domain.model.DrawnCard
 import com.flowworks.arcanaflux.ui.components.CardImage
 import com.flowworks.arcanaflux.ui.components.getColorFromSwipeState
 import com.flowworks.arcanaflux.ui.theme.LocalSpacing
+import com.flowworks.arcanaflux.ui.theme.PreviewConstants
 import com.flowworks.arcanaflux.ui.theme.SimpleTarotTheme
 import com.flowworks.arcanaflux.ui.theme.TarotSpacing
 import com.flowworks.arcanaflux.util.DateUtils
@@ -134,7 +133,6 @@ fun FilledHistoryScreen(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HistoryScreenTopBar(
     modifier: Modifier = Modifier,
@@ -159,7 +157,6 @@ fun HistoryScreenTopBar(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SwipeableTarotItem(
     item: ReadingWithCards,
