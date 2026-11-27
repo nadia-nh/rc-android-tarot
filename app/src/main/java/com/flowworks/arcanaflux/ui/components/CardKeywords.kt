@@ -37,7 +37,7 @@ fun CardKeywords(
         style = style,
         textAlign = TextAlign.Start,
         minLines = if (shortVersion) 1 else 2,
-        maxLines = if (shortVersion) 2 else 3,
+        maxLines = if (shortVersion) 3 else 4,
         overflow = TextOverflow.Ellipsis
     )
 }
