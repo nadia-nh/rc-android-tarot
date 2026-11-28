@@ -26,8 +26,8 @@ android {
         applicationId = "com.flowworks.arcanaflux"
         minSdk = 24
         targetSdk = 37
-        versionCode = 6
-        versionName = "1.4"
+        versionCode = 8
+        versionName = "1.6"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
