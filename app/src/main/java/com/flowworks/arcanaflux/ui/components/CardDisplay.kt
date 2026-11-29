@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,7 +36,31 @@ fun CardDisplay(
     drawnCard: DrawnCard,
     onReveal: () -> Unit = {},
     onCardClick: (DrawnCard) -> Unit = {}) {
-    Column(
+    if (isLandscape) {
+        Row(
+            modifier = modifier,
+            verticalAlignment = Alignment.CenterVertically) {
+            val imageWidthPct = 0.35f
+            CardWithImageOnReveal(
+                modifier = Modifier.fillMaxWidth(imageWidthPct),
+                drawnCard = drawnCard,
+                onReveal = onReveal,
+                onCardClick = onCardClick
+            )
+            if (drawnCard.isRevealed) {
+                Spacer(modifier = Modifier.width(LocalSpacing.current.medium))
+                Column(modifier = Modifier.weight(1 - imageWidthPct)) {
+                    CardTitle(
+                        drawnCard = drawnCard,
+                        keepToOneLine = false)
+                    Spacer(modifier = Modifier.size(LocalSpacing.current.extraSmall))
+                    CardKeywords(
+                        drawnCard = drawnCard,
+                        shortVersion = false)
+                }
+            }
+        }
+    } else Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
     ) {
@@ -49,11 +74,11 @@ fun CardDisplay(
             Spacer(modifier = Modifier.size(LocalSpacing.current.small))
             CardTitle(
                 drawnCard = drawnCard,
-                keepToOneLine = !isLandscape)
+                keepToOneLine = true)
             Spacer(modifier = Modifier.size(LocalSpacing.current.extraSmall))
             CardKeywords(
                 drawnCard = drawnCard,
-                shortVersion = !isLandscape)
+                shortVersion = true)
         }
     }
 }
