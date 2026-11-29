@@ -4,7 +4,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -58,9 +60,15 @@ fun CardDetailScreen(
                     vertical = spacing.medium)
             },
             cardModifier = if (isLandscape) {
-                Modifier.width(480.dp).fillMaxHeight()
+                Modifier
+                    .fillMaxWidth(0.35f)
+                    .widthIn(max = 220.dp)
+                    .aspectRatio(0.72f)
             } else {
-                Modifier.width(480.dp).height(420.dp)
+                Modifier
+                    .widthIn(max = 240.dp)
+                    .fillMaxWidth()
+                    .aspectRatio(0.72f)
             },
             isLandscape = isLandscape,
         )
@@ -79,16 +87,15 @@ fun CardDetailScreenContents(
 
     if (isLandscape) {
         Row(
-            modifier = modifier,
-            verticalAlignment = Alignment.CenterVertically
+            modifier = modifier
+                .verticalScroll(state = scrollState),
+            verticalAlignment = Alignment.Top
         ) {
             CardImage(card = drawnCard, modifier = cardModifier)
             Spacer(modifier = Modifier.width(spacing.medium))
 
             Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .verticalScroll(state = scrollState)
+                modifier = Modifier.weight(1f)
             ) {
                 CardMeaning(drawnCard = drawnCard)
                 Spacer(modifier = Modifier.height(spacing.medium))
