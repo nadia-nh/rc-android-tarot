@@ -3,7 +3,6 @@ package com.flowworks.arcanaflux
 import android.content.res.Configuration
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -135,33 +134,26 @@ fun TarotMainInternal(
             )
         }
 
-        val topBarModifier =
-            if (isLandscape) {
-                Modifier
-                    .fillMaxHeight(0.2f)
-            } else {
-                Modifier
-            }
         Scaffold(
             topBar = {
                 when (currentScreen) {
                     AppScreen.Menu ->
                         TopAppBar(
                             title = {TarotHeadline(spacing)},
-                            modifier = topBarModifier)
+                            modifier = Modifier)
                     AppScreen.Result ->
                         ResultScreenTopAppBar(
-                            modifier = topBarModifier,
+                            modifier = Modifier,
                             cardCount = cardCount,
                             onBack = onBack)
                     AppScreen.History ->
                         HistoryScreenTopBar(
-                            modifier = topBarModifier,
+                            modifier = Modifier,
                             onBack = onBack)
                     AppScreen.CardDetail  ->
                         selectedCard?.let {
                             CardDetailScreenTopBar(
-                                modifier = topBarModifier,
+                                modifier = Modifier,
                                 drawnCard = selectedCard,
                                 onBack = onCloseDetail)
                         }
