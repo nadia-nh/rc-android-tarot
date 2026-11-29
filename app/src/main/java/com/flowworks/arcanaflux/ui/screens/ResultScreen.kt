@@ -2,16 +2,14 @@ package com.flowworks.arcanaflux.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -51,30 +49,22 @@ fun ResultsScreen(
         modifier = modifier.fillMaxSize(),
         color = MaterialTheme.colorScheme.background
     ) {
-        Column(
-            modifier = Modifier.padding(spacing.medium),
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(spacing.medium),
+            verticalArrangement = Arrangement.spacedBy(spacing.medium),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Box(
-                modifier = Modifier.weight(1f),
-                contentAlignment = Alignment.Center
-            ) {
-                CardsDisplay(
+            cardItems(cards, isLandscape, null, onReveal, onCardClick)
+            item {
+                SaveButton(
                     isLandscape = isLandscape,
                     spacing = spacing,
-                    cards = cards,
-                    onReveal = onReveal,
-                    onCardClick = onCardClick
+                    isSaved = isSaved,
+                    allCardsRevealed = allCardsRevealed,
+                    onSave = onSave
                 )
             }
-
-            SaveButton(
-                isLandscape = isLandscape,
-                spacing = spacing,
-                isSaved,
-                allCardsRevealed,
-                onSave
-            )
         }
     }
 }
@@ -112,22 +102,12 @@ fun CardsDisplay(
     cardHeight: Dp? = null,
     onReveal: (index: Int) -> Unit = {},
     onCardClick: (DrawnCard) -> Unit = {}) {
-    if (isLandscape) {
-        LazyRow(
-            horizontalArrangement = Arrangement.spacedBy(spacing.medium),
-            contentPadding = PaddingValues(horizontal = spacing.extraLarge),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            cardItems(cards, isLandscape, cardHeight, onReveal, onCardClick)
-        }
-    } else {
-        LazyColumn(
-            verticalArrangement = Arrangement.spacedBy(spacing.medium),
-            contentPadding = PaddingValues(vertical = spacing.extraLarge),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            cardItems(cards, isLandscape, cardHeight, onReveal, onCardClick)
-        }
+    LazyColumn(
+        verticalArrangement = Arrangement.spacedBy(spacing.medium),
+        contentPadding = PaddingValues(vertical = spacing.extraLarge),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        cardItems(cards, isLandscape, cardHeight, onReveal, onCardClick)
     }
 }
 
@@ -146,9 +126,13 @@ private fun LazyListScope.cardItems(
             Modifier.height(cardHeight)
         } else {
             if (isLandscape) {
-                Modifier.fillMaxHeight(0.6f)
+                Modifier
+                    .widthIn(max = 720.dp)
+                    .fillMaxWidth()
             } else {
-                Modifier.fillMaxWidth(0.6f)
+                Modifier
+                    .widthIn(max = 220.dp)
+                    .fillMaxWidth()
             }
         }
 
