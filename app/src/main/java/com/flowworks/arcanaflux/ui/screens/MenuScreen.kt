@@ -6,9 +6,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -39,6 +41,9 @@ fun MenuScreen(
         color = MaterialTheme.colorScheme.background
     ) {
         Column(
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .padding(LocalSpacing.current.medium),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -76,22 +81,21 @@ fun MenuScreenDailySpread(
                     .copy(color = Color.Gray),
             )
             Spacer(modifier = Modifier.height(spacing.medium))
-            LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(spacing.medium),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                items(dailySpread) { card ->
-                    CardDisplay(
-                        modifier = if (isLandscape) {
-                            Modifier.width(280.dp)
-                        } else {
-                            Modifier.width(220.dp)
-                        },
-                        isLandscape = isLandscape,
-                        drawnCard = card,
-                        onCardClick = onCardClick
-                    )
-                }
+            dailySpread.forEach { card ->
+                CardDisplay(
+                    modifier = if (isLandscape) {
+                        Modifier
+                            .widthIn(max = 720.dp)
+                            .fillMaxWidth()
+                    } else {
+                        Modifier
+                            .widthIn(max = 220.dp)
+                            .fillMaxWidth()
+                    },
+                    isLandscape = isLandscape,
+                    drawnCard = card,
+                    onCardClick = onCardClick
+                )
             }
         }
     }
