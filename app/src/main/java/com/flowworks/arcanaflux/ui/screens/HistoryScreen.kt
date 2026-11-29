@@ -2,6 +2,9 @@ package com.flowworks.arcanaflux.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -68,7 +71,7 @@ fun HistoryScreen(
             onDeleteRequest = onDeleteRequest,
             resolveCard = resolveCard
         )
-        else -> EmptyHistoryScreen()
+        else -> EmptyHistoryScreen(modifier)
     }
 }
 
@@ -80,7 +83,9 @@ fun EmptyHistoryScreen(modifier: Modifier = Modifier) {
         color = MaterialTheme.colorScheme.background
     ) {
         Column(
-            modifier = Modifier.padding(spacing.extraLarge),
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .padding(spacing.extraLarge),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -264,9 +269,13 @@ fun TarotReadingItemCards(
     onCardClick: (DrawnCard) -> Unit = {},
     resolveCard: (DrawnCardEntity) -> DrawnCard = { it.toDrawnCard() }
 ) {
+    val spacing = LocalSpacing.current
+
     Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceAround
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(spacing.medium)
     ) {
         cards.forEach { entity ->
             val resolved = resolveCard(entity)
